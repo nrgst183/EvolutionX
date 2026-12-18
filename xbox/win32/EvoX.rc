@@ -1,7 +1,7 @@
 // The resources the XBE carries as sections (XLoadSection finds them by
 // name: xbox/win32/XApi.cpp). From the original XBE, by
-// tools/extract_assets.py (build/assets; never committed). The in-game
+// tools/extract_assets.py (assets/). The in-game
 // modules aren't here: the Windows build can't launch Xbox programs.
-FONT_XPR RCDATA "build/assets/font.xpr"
-MEDIA_XPR RCDATA "build/assets/media.xpr"
-LOGO_XBG RCDATA "build/assets/logo.xbg"
+FONT_XPR RCDATA "assets/font.xpr"
+MEDIA_XPR RCDATA "assets/media.xpr"
+LOGO_XBG RCDATA "assets/logo.xbg"

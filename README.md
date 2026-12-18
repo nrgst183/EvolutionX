@@ -17,12 +17,10 @@ from the marked fixes.
 
 ## Building
 
-You need your own copy of the original `evoxdash.xbe` in `original/` (its
-font, images and logo are extracted from it at build time; nothing from it
-is in this repository), Visual Studio 2022, and RXDK for the Xbox build.
+You need Visual Studio 2022, and RXDK for the Xbox build. The original's
+font, images, logo and in-game modules are in `assets/`.
 
 ```
-python -I tools/extract_assets.py
 MSBuild EvoX.sln -p:Configuration=Release -p:Platform=Xbox
 MSBuild EvoX.sln -p:Configuration=Release -p:Platform=x86
 ```

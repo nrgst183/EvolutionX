@@ -1,7 +1,7 @@
 // Installing the in-game module (see InGameModule.h).
 //
 // evox.ell, as EvoX carries it (0x00095D68 for TSR_Type 1, 0x0009D0E8 for
-// TSR_Type 2, back to back up to 0x000CE9E8; build/assets/ell_*.bin):
+// TSR_Type 2, back to back up to 0x000CE9E8; assets/ell_*.bin):
 //
 //   +0x00 DWORD code size        0x6C80 / 0x302E0
 //   +0x04 DWORD relocation size  0x6EC / 0x1610
@@ -17,7 +17,7 @@
 // decrypts them.
 //
 // The loader (0x00596473-0x00596915, copied to 0x80000010; its own
-// addresses below; build/assets/ell_loader.bin):
+// addresses below; assets/ell_loader.bin):
 //
 //   0x80000010 the hook's address (0x8000014C): what the patched kernel calls
 //   0x80000014 the loader's size, 0x4A2

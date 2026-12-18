@@ -108,10 +108,4 @@
     <ResourceCompile Include="..\xbox\win32\EvoX.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <!-- The font, images and logo come from the original XBE: run
-       tools/extract_assets.py first (as for the Xbox build). -->
-  <Target Name="EvoXCheckAssets" BeforeTargets="ResourceCompile">
-    <Error Condition="!Exists('$(ProjectDir)..\build\assets\font.xpr') Or !Exists('$(ProjectDir)..\build\assets\media.xpr') Or !Exists('$(ProjectDir)..\build\assets\logo.xbg')"
-           Text="build\assets is missing the font, media or logo: run python -I tools/extract_assets.py (it needs original\evoxdash.xbe)." />
-  </Target>
 </Project>

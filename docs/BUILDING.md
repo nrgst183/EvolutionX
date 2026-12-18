@@ -16,12 +16,7 @@ MSBuild EvoX.sln -p:Configuration=Release -p:Platform=Xbox
 MSBuild EvoX.sln -p:Configuration=Release -p:Platform=x86
 ```
 
-Both need the font, images and logo from your copy of the original XBE
-first (they're never committed):
-
-```
-python -I tools/extract_assets.py
-```
+Both embed the original's font, images and logo from `assets/`.
 
 The Xbox build needs RXDK (`C:\ProgramData\RXDK`, or the `RXDK` environment
 variable). The projects take their sources by wildcard; after adding or

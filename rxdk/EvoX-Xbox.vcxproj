@@ -86,32 +86,32 @@
     <!-- (Shown in Visual Studio; built by EvoXInGameModule below.) -->
     <None Include="..\ingame\*.cpp;..\ingame\*.h" />
   </ItemGroup>
-  <!-- The original's built-in resources, extracted from your own copy of
-       evoxdash.xbe by tools/extract_assets.py (never committed). Loaded with
+  <!-- The original's built-in resources (assets\, extracted from the original
+       evoxdash.xbe by tools/extract_assets.py). Loaded with
        the XBE, as in the original; src/app/Assets.cpp finds them. -->
   <ItemGroup>
-    <RxdkEmbed Include="..\build\assets\font.xpr">
+    <RxdkEmbed Include="..\assets\font.xpr">
       <Name>FONT_XPR</Name>
     </RxdkEmbed>
-    <RxdkEmbed Include="..\build\assets\media.xpr">
+    <RxdkEmbed Include="..\assets\media.xpr">
       <Name>MEDIA_XPR</Name>
     </RxdkEmbed>
-    <RxdkEmbed Include="..\build\assets\logo.xbg">
+    <RxdkEmbed Include="..\assets\logo.xbg">
       <Name>LOGO_XBG</Name>
     </RxdkEmbed>
     <RxdkEmbed Include="..\build\ell-src\ell_normal.bin" Condition="'$(EvoXInGame)' != 'original'">
       <Name>ELL_NORMAL</Name>
     </RxdkEmbed>
-    <RxdkEmbed Include="..\build\assets\ell_normal.bin" Condition="'$(EvoXInGame)' == 'original'">
+    <RxdkEmbed Include="..\assets\ell_normal.bin" Condition="'$(EvoXInGame)' == 'original'">
       <Name>ELL_NORMAL</Name>
     </RxdkEmbed>
     <RxdkEmbed Include="..\build\ell-src\ell_debug.bin" Condition="'$(EvoXInGame)' != 'original'">
       <Name>ELL_DEBUG</Name>
     </RxdkEmbed>
-    <RxdkEmbed Include="..\build\assets\ell_debug.bin" Condition="'$(EvoXInGame)' == 'original'">
+    <RxdkEmbed Include="..\assets\ell_debug.bin" Condition="'$(EvoXInGame)' == 'original'">
       <Name>ELL_DEBUG</Name>
     </RxdkEmbed>
-    <RxdkEmbed Include="..\build\assets\ell_loader.bin">
+    <RxdkEmbed Include="..\assets\ell_loader.bin">
       <Name>ELL_LOADER</Name>
     </RxdkEmbed>
   </ItemGroup>
@@ -126,10 +126,6 @@
           Inputs="@(RxdkEmbed);$(IntDir)evox_embeds.txt" Outputs="%(ImageBld.OutputFile)">
     <Delete Files="%(ImageBld.OutputFile)" />
   </Target>
-  <Target Name="EvoXCheckAssets" BeforeTargets="ClCompile">
-    <Error Condition="!Exists('$(ProjectDir)..\build\assets\font.xpr') Or !Exists('$(ProjectDir)..\build\assets\media.xpr') Or !Exists('$(ProjectDir)..\build\assets\logo.xbg') Or !Exists('$(ProjectDir)..\build\assets\ell_loader.bin')"
-           Text="build\assets is missing: run python -I tools\unpack.py original\evoxdash.xbe build\evoxdash.unpacked.xbe, then python -I tools\extract_assets.py build\evoxdash.unpacked.xbe" />
-  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <!-- The in-game module (ingame\): its own program, built with RXDK's clang
        and lld as a DLL, then converted to the format the loader reads
@@ -137,7 +133,7 @@
        the same sources built with ELL_DEBUG plus the debugger, linked with
        RXDK's libxnet.lib (its few needs outside the kernel are in
        ingame\XNetShim.cpp). /p:EvoXInGame=original embeds the originals
-       instead (extracted to build\assets). -->
+       instead (extracted to assets). -->
   <PropertyGroup>
     <EvoXEllDir>$(ProjectDir)..\build\ell-src\</EvoXEllDir>
     <EvoXLlvmBin>$(RXDK)\llvm\xbox-windows-x64\bin\</EvoXLlvmBin>

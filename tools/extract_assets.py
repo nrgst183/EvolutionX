@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Extract the resources compiled into evoxdash.xbe into build/assets/.
+"""Extract the resources compiled into evoxdash.xbe into assets/.
 
   python -I tools/extract_assets.py build/evoxdash.unpacked.xbe
 
 The RXDK build embeds them (rxdk/EvoX-Xbox.vcxproj, RxdkEmbed) as sections the
-code reads with XLoadSection (src/app/Assets.cpp). They come from your own
-copy of the XBE and are never committed.
+code reads with XLoadSection (src/app/Assets.cpp). They're committed in
+assets/; this is how they were taken from the original XBE.
 
   font.xpr  0x00083750  the menu font: a texture and its glyph table
   media.xpr 0x000CF240  textures (xray1.bmp, xray2.bmp, ...)
@@ -19,7 +19,7 @@ import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'build', 'assets')
+OUT = os.path.join(ROOT, 'assets')
 
 
 def sections(d):

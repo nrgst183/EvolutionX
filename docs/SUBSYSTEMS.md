@@ -44,8 +44,8 @@ with their own relocations) and are tracked in `docs/INGAME.md`.
 
 The font (0x00083750), the logo's textures (0x000CF240), the logo mesh
 (0x0033D240), and the in-game modules and their loader are most of `.data`.
-They aren't committed: `tools/extract_assets.py` copies them from your
-unpacked XBE into `build/assets/`, and the RXDK build embeds them as
+They're committed in `assets/` (`tools/extract_assets.py` took them from
+the unpacked XBE), and the RXDK build embeds them as
 sections (`src/app/Assets.cpp`).
 
 ## The XDK sample framework

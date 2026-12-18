@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Turn an in-game module (build/assets/ell_*.bin, as extract_assets.py writes
+"""Turn an in-game module (assets/ell_*.bin, as extract_assets.py writes
 them, not encrypted) into an image loaded at a base address, with its
 relocations applied, for IDA.
 
-  python -I tools/ell_image.py build/assets/ell_normal.bin build/ell/normal.exe [base]
+  python -I tools/ell_image.py assets/ell_normal.bin build/ell/normal.exe [base]
 
 The image is wrapped in a minimal PE (one read/write/execute section at the
 base) so IDA loads it as a flat 32-bit program. Also writes <image>.txt: the

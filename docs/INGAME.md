@@ -122,7 +122,7 @@ changed (`EvoXEmbedsChanged`); otherwise a rebuilt module wasn't picked up.
 ## Analysing the originals
 
 ```
-python -I tools/ell_image.py build/assets/ell_normal.bin build/ell/normal.exe 10000000
+python -I tools/ell_image.py assets/ell_normal.bin build/ell/normal.exe 10000000
 idat -A -c -S"tools/ida_scripts/ell_load.py" build/ell/normal.exe
 python -I tools/ell_libmatch.py build/ell/normal.exe --all
 ```
@@ -131,7 +131,7 @@ python -I tools/ell_libmatch.py build/ell/normal.exe --all
 loads it flat; `ell_load.py` names the kernel imports and writes the
 Hex-Rays output (`normal.exe.c`); `ell_libmatch.py` finds the functions that
 are the same as the dashboard's own library code (C runtime, XAPI, XNet).
-The same for the debug module: `build/assets/ell_debug.bin`,
+The same for the debug module: `assets/ell_debug.bin`,
 `build/ell/debug.exe`, base 20000000.
 
 ## Testing
