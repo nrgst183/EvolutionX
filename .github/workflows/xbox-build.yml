@@ -56,6 +56,7 @@ jobs:
           $vc = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'MSBuild\Microsoft\VC\v170' | Select-Object -First 1
           Copy-Item -Recurse -Force rxdk-tools\src\Rxdk.MsBuild\RXDK "$vc\Application Type\RXDK"
       - name: Build
+        shell: pwsh   # (setup-msbuild's PATH entry isn't seen by Git Bash)
         run: msbuild EvoX.sln -p:Configuration=Release -p:Platform=Xbox -p:RxdkCreateIso=false -m -nologo -v:minimal
       - uses: actions/upload-artifact@v4
         with:
