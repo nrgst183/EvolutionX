@@ -1,0 +1,63 @@
+# The Xbox build (EvoX.sln, platform Xbox) with RXDK: evoxdash.xbe and the
+# in-game modules. RXDK is put together from its parts, as the Visual Studio
+# extension's setup would: the SDK and the MSBuild integration at fixed
+# commits (v1.3.13), the LLVM toolchain from its "latest" release (it has no
+# other tags), and imagebld built from RXDK-Tools. The disc image is skipped
+# (RxdkCreateIso=false): it needs xdvdfs, which RXDK-Tools doesn't build.
+name: xbox build
+on:
+  push:
+    branches: ['**']   # (not tags: release.yml builds those)
+  pull_request:
+  workflow_call:   # (release.yml builds with it too)
+jobs:
+  build:
+    runs-on: windows-2022
+    env:
+      RXDK: ${{ github.workspace }}\rxdk-install
+      # RXDK-SDK v1.3.13 (the repository has no tags)
+      RXDK_SDK_COMMIT: 1dc30011768cf75366428f23380e099afa4dce0d
+      # RXDK-Tools v1.3.13: the MSBuild integration and imagebld (no tags either)
+      RXDK_TOOLS_COMMIT: 4c46ae73252ed780f0c941c777859e34d185c003
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: RXDK SDK
+        run: |
+          git init -q "$RXDK/sdk"
+          git -C "$RXDK/sdk" fetch -q --depth 1 https://github.com/Team-Resurgent/RXDK-SDK.git "$RXDK_SDK_COMMIT"
+          git -C "$RXDK/sdk" checkout -q FETCH_HEAD
+      - name: RXDK LLVM toolchain
+        run: |
+          mkdir -p "$RXDK/llvm"
+          curl -sSfL -o llvm.zip https://github.com/Team-Resurgent/llvm-project/releases/download/latest/xbox-windows-x64.zip
+          unzip -q llvm.zip -d "$RXDK/llvm"
+          rm llvm.zip
+          test -x "$RXDK/llvm/xbox-windows-x64/bin/clang.exe"
+      - name: RXDK-Tools (MSBuild integration, imagebld)
+        run: |
+          git init -q rxdk-tools
+          git -C rxdk-tools fetch -q --depth 1 https://github.com/Team-Resurgent/RXDK-Tools.git "$RXDK_TOOLS_COMMIT"
+          git -C rxdk-tools checkout -q FETCH_HEAD
+          dotnet publish rxdk-tools/src/Rxdk.ImageBld/Rxdk.ImageBld.csproj -c Release -r win-x64 -o "$RXDK/tools" -nologo -v q
+          test -x "$RXDK/tools/imagebld.exe"
+          # Builds Rxdk.MsBuild.dll into the RXDK folder (its RxdkCopyToApplicationType step).
+          dotnet build rxdk-tools/src/Rxdk.MsBuild/Rxdk.MsBuild.csproj -c Release -nologo -v q
+          test -f rxdk-tools/src/Rxdk.MsBuild/RXDK/Current/Rxdk.MsBuild.dll
+      - name: Install the RXDK platform into Visual Studio
+        shell: pwsh
+        run: |
+          $vc = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'MSBuild\Microsoft\VC\v170' | Select-Object -First 1
+          Copy-Item -Recurse -Force rxdk-tools\src\Rxdk.MsBuild\RXDK "$vc\Application Type\RXDK"
+      - name: Build
+        run: msbuild EvoX.sln -p:Configuration=Release -p:Platform=Xbox -p:RxdkCreateIso=false -m -nologo -v:minimal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evox-xbox
+          path: build/vs-rxdk/Release/evoxdash.xbe

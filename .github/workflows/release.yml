@@ -1,0 +1,54 @@
+# A release: the Xbox and Windows builds (Release), each zipped, published
+# as a GitHub Release. Runs when a version tag is pushed:
+#
+#   git tag v0.1 && git push origin v0.1
+#
+# or from the Actions tab (Run workflow), giving the tag to make (it's made
+# on the commit the run is for). The release notes are GitHub's generated
+# list of changes since the last release; edit them on the release page.
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag for the release (e.g. v0.1)'
+        required: true
+      prerelease:
+        description: 'Mark as a pre-release'
+        type: boolean
+        default: false
+
+jobs:
+  xbox:
+    uses: ./.github/workflows/xbox-build.yml
+  windows:
+    uses: ./.github/workflows/windows-build.yml
+
+  release:
+    needs: [xbox, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # (to make the release and its tag)
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Zips
+        run: |
+          mkdir dist
+          (cd artifacts/evox-xbox && zip -q "../../dist/EvoX-$TAG-xbox.zip" evoxdash.xbe)
+          (cd artifacts/evox-windows && zip -q "../../dist/EvoX-$TAG-windows.zip" EvoX.exe)
+          ls -l dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ github.event.inputs.prerelease }}
+        run: |
+          extra=""
+          if [ "$PRERELEASE" = "true" ]; then extra="--prerelease"; fi
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "EvoX $TAG" --generate-notes $extra

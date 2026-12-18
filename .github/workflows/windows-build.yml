@@ -1,0 +1,20 @@
+# The Windows build (EvoX.sln, platform x86, Visual Studio 2022): EvoX.exe,
+# and the unit tests, which run as part of the build (win32/UnitTests.vcxproj).
+name: windows build
+on:
+  push:
+    branches: ['**']   # (not tags: release.yml builds those)
+  pull_request:
+  workflow_call:   # (release.yml builds with it too)
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build and test
+        run: msbuild EvoX.sln -p:Configuration=Release -p:Platform=x86 -m -nologo -v:minimal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evox-windows
+          path: build/vs-win32/Release/EvoX.exe
