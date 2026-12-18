@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RXDK build of the EvolutionX dashboard. Sources are picked up by wildcard
+     from src/ and xbox/, so adding a file needs no project change. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Xbox">
+      <Configuration>Debug</Configuration>
+      <Platform>Xbox</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Xbox">
+      <Configuration>Release</Configuration>
+      <Platform>Xbox</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <ProjectGuid>{6E2B4C1D-3F8A-4B7E-9C05-1D2A7E4F8B39}</ProjectGuid>
+    <Keyword>RXDK</Keyword>
+    <MinimumVisualStudioVersion>15.0</MinimumVisualStudioVersion>
+    <ApplicationType>RXDK</ApplicationType>
+    <ApplicationTypeRevision>Current</ApplicationTypeRevision>
+    <RootNamespace>EvoX</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>EvoX-Xbox</ProjectName>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgEnableManifest>false</VcpkgEnableManifest>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>RXDK</PlatformToolset>
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>RXDK</PlatformToolset>
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\build\vs-rxdk\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\build\vs-rxdk\$(Configuration)\obj\</IntDir>
+    <TargetName>evoxdash</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <CppLanguageStandard>c++17</CppLanguageStandard>
+      <CLanguageStandard>gnu17</CLanguageStandard>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>_XBOX;XBOX;EVOX_RXDK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RxdkAdditionalIncludeDirectories>$(ProjectDir)..\src;$(ProjectDir)..\xbox\rxdk</RxdkAdditionalIncludeDirectories>
+      <!-- MSVC 7.1 never optimized on aliasing, overflow or null checks, and
+           code recovered from its output relies on that. -->
+      <AdditionalOptions>-fcheck-new -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks -Wno-unknown-pragmas -Wno-microsoft-cast -Wno-missing-braces -Wno-writable-strings -Wno-pragma-pack %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <LibraryDependencies>libd3dx8$(D);libxgraphics$(D);libd3d8$(D);libdsound$(D);libxnet$(D);libxapi$(D);libcpp$(D);libc$(D);libkernel$(D)</LibraryDependencies>
+      <AdditionalOptions>%(Link.AdditionalOptions) -Wl,--whole-archive -llibcompat$(D) -Wl,--no-whole-archive</AdditionalOptions>
+      <GenerateMapFile>$(OutDir)evoxdash.map</GenerateMapFile>
+    </Link>
+    <ImageBld>
+      <!-- From the original XBE's header and certificate. -->
+      <StackSize>65536</StackSize>
+      <TestId>0x586F7645</TestId>
+      <TestName>RemoteX</TestName>
+      <TestMediaTypes>0x800003FF</TestMediaTypes>
+      <TestRegion>0x80000007</TestRegion>
+      <TestRatings>0xFFFFFFFF</TestRatings>
+    </ImageBld>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <AdditionalOptions>-Os %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\**\*.cpp" />
+    <ClCompile Include="..\xbox\*.cpp" />
+    <ClInclude Include="..\src\**\*.h" />
+    <None Include="..\src\**\*.inc" />
+    <!-- (Shown in Visual Studio; built by EvoXInGameModule below.) -->
+    <None Include="..\ingame\*.cpp;..\ingame\*.h" />
+  </ItemGroup>
+  <!-- The original's built-in resources, extracted from your own copy of
+       evoxdash.xbe by tools/extract_assets.py (never committed). Loaded with
+       the XBE, as in the original; src/app/Assets.cpp finds them. -->
+  <ItemGroup>
+    <RxdkEmbed Include="..\build\assets\font.xpr">
+      <Name>FONT_XPR</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\assets\media.xpr">
+      <Name>MEDIA_XPR</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\assets\logo.xbg">
+      <Name>LOGO_XBG</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\ell-src\ell_normal.bin" Condition="'$(EvoXInGame)' != 'original'">
+      <Name>ELL_NORMAL</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\assets\ell_normal.bin" Condition="'$(EvoXInGame)' == 'original'">
+      <Name>ELL_NORMAL</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\ell-src\ell_debug.bin" Condition="'$(EvoXInGame)' != 'original'">
+      <Name>ELL_DEBUG</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\assets\ell_debug.bin" Condition="'$(EvoXInGame)' == 'original'">
+      <Name>ELL_DEBUG</Name>
+    </RxdkEmbed>
+    <RxdkEmbed Include="..\build\assets\ell_loader.bin">
+      <Name>ELL_LOADER</Name>
+    </RxdkEmbed>
+  </ItemGroup>
+  <!-- RXDK's ImageBld only looks at the linked .exe, so a changed embedded
+       file (a rebuilt in-game module, or /p:EvoXInGame switched) would leave
+       the XBE as it was: drop the XBE when one is newer, or the list of them
+       changed. -->
+  <Target Name="EvoXEmbedList">
+    <WriteLinesToFile File="$(IntDir)evox_embeds.txt" Lines="@(RxdkEmbed->'%(FullPath)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="EvoXEmbedsChanged" BeforeTargets="ImageBld" DependsOnTargets="EvoXEmbedList" Condition="'@(ImageBld)' != ''"
+          Inputs="@(RxdkEmbed);$(IntDir)evox_embeds.txt" Outputs="%(ImageBld.OutputFile)">
+    <Delete Files="%(ImageBld.OutputFile)" />
+  </Target>
+  <Target Name="EvoXCheckAssets" BeforeTargets="ClCompile">
+    <Error Condition="!Exists('$(ProjectDir)..\build\assets\font.xpr') Or !Exists('$(ProjectDir)..\build\assets\media.xpr') Or !Exists('$(ProjectDir)..\build\assets\logo.xbg') Or !Exists('$(ProjectDir)..\build\assets\ell_loader.bin')"
+           Text="build\assets is missing: run python -I tools\unpack.py original\evoxdash.xbe build\evoxdash.unpacked.xbe, then python -I tools\extract_assets.py build\evoxdash.unpacked.xbe" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- The in-game module (ingame\): its own program, built with RXDK's clang
+       and lld as a DLL, then converted to the format the loader reads
+       (src\app\InGameModule.cpp) by EvoXPeToEll below. The debug module is
+       the same sources built with ELL_DEBUG plus the debugger, linked with
+       RXDK's libxnet.lib (its few needs outside the kernel are in
+       ingame\XNetShim.cpp). /p:EvoXInGame=original embeds the originals
+       instead (extracted to build\assets). -->
+  <PropertyGroup>
+    <EvoXEllDir>$(ProjectDir)..\build\ell-src\</EvoXEllDir>
+    <EvoXLlvmBin>$(RXDK)\llvm\xbox-windows-x64\bin\</EvoXLlvmBin>
+    <EvoXEllFlags>-target i686-pc-windows-gnu -march=pentium3 -c -ffreestanding -fno-stack-protector -fms-extensions -fms-compatibility -fms-compatibility-version=19.44 -nostdinc -mlong-double-64 -D_XBOX -DXBOX -fno-builtin -fno-sanitize=undefined -Wall -Wno-multichar -Wno-unknown-pragmas -Wno-microsoft-cast -Wno-missing-braces -Wno-writable-strings -Wno-pragma-pack -fno-rtti -fno-exceptions -fno-asynchronous-unwind-tables -std=c++17 -Os -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks -U_WIN32 -U__MINGW32__ -isystem "$(RXDK)\llvm\xbox-windows-x64\lib\clang\24\include" -I "$(RXDK)\sdk\include"</EvoXEllFlags>
+  </PropertyGroup>
+  <ItemGroup>
+    <EvoXEllNormal Include="..\ingame\InGame.cpp;..\ingame\Runtime.cpp" />
+    <EvoXEllDebug Include="..\ingame\InGame.cpp;..\ingame\Runtime.cpp;..\ingame\Debugger.cpp;..\ingame\DebugRuntime.cpp;..\ingame\XNetShim.cpp" />
+    <EvoXEllHeader Include="..\ingame\*.h" />
+  </ItemGroup>
+  <UsingTask TaskName="EvoXPeToEll" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Dll ParameterType="System.String" Required="true" />
+      <Ell ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // The DLL's sections (all but .reloc) flattened from the first one, its
+        // HIGHLOW relocations made relative to that, and its import address
+        // table, which before binding is what the loader wants: a
+        // zero-terminated list of 0x80000000 | ordinal of xboxkrnl.exe's
+        // exports. Writes: code size, relocation size, entry point, import
+        // table (offsets in the code), the code, the relocations.
+        byte[] pe = File.ReadAllBytes(Dll);
+        Func<byte[], int, uint> u32 = (b, o) => BitConverter.ToUInt32(b, o);
+        Func<byte[], int, int> u16 = (b, o) => BitConverter.ToUInt16(b, o);
+        int peo = (int)u32(pe, 0x3C);
+        int nsections = u16(pe, peo + 6), optsize = u16(pe, peo + 20), opt = peo + 24;
+        uint entry = u32(pe, opt + 16), imageBase = u32(pe, opt + 28);
+        int dirs = opt + 96, table = opt + optsize;
+        var all = new List<uint[]>();   // va, vsize, raw, rsize, is .reloc
+        for (int i = 0; i < nsections; i++)
+        {
+            int s = table + 40 * i;
+            string name = System.Text.Encoding.ASCII.GetString(pe, s, 8).TrimEnd('\0');
+            all.Add(new uint[] { u32(pe, s + 12), u32(pe, s + 8), u32(pe, s + 20), u32(pe, s + 16), name == ".reloc" ? 1u : 0u });
+        }
+        Func<uint, int> fileAt = rva =>
+        {
+            foreach (var s in all)
+                if (rva >= s[0] && rva < s[0] + Math.Max(s[1], s[3]))
+                    return (int)(s[2] + rva - s[0]);
+            throw new Exception("RVA not in the file");
+        };
+        uint start = uint.MaxValue, end = 0;
+        foreach (var s in all)
+            if (s[4] == 0)
+            {
+                start = Math.Min(start, s[0]);
+                end = Math.Max(end, s[0] + Math.Max(s[1], s[3]));
+            }
+        byte[] code = new byte[end - start];
+        foreach (var s in all)
+            if (s[4] == 0)
+                Array.Copy(pe, s[2], code, s[0] - start, s[1] != 0 ? Math.Min(s[1], s[3]) : s[3]);
+        var relocs = new List<uint>();
+        uint relocRva = u32(pe, dirs + 40), relocSize = u32(pe, dirs + 44);
+        for (uint p = relocRva; p < relocRva + relocSize; )
+        {
+            int f = fileAt(p);
+            uint page = u32(pe, f), block = u32(pe, f + 4);
+            for (int i = 0; i < (block - 8) / 2; i++)
+            {
+                int e = u16(pe, f + 8 + 2 * i);
+                if (e >> 12 == 3)
+                    relocs.Add(page + (uint)(e & 0xFFF) - start);
+                else if (e >> 12 != 0)
+                {
+                    Log.LogError("{0}: relocation type {1}", Dll, e >> 12);
+                    return false;
+                }
+            }
+            p += block;
+        }
+        relocs.Sort();
+        foreach (uint r in relocs)
+            Array.Copy(BitConverter.GetBytes(u32(code, (int)r) - imageBase - start), 0, code, r, 4);
+        uint imports = 0, importRva = u32(pe, dirs + 8);
+        if (importRva != 0)
+        {
+            int d = (int)(importRva - start);
+            int nameAt = (int)(u32(code, d + 12) - start);
+            string dll = System.Text.Encoding.ASCII.GetString(code, nameAt, Array.IndexOf(code, (byte)0, nameAt) - nameAt);
+            if (!dll.Equals("xboxkrnl.exe", StringComparison.OrdinalIgnoreCase) || u32(code, d + 20 + 12) != 0)
+            {
+                Log.LogError("{0}: imports from other than xboxkrnl.exe", Dll);
+                return false;
+            }
+            imports = u32(code, d + 16) - start;
+            for (int a = (int)imports; u32(code, a) != 0; a += 4)
+                if ((u32(code, a) & 0x80000000) == 0)
+                {
+                    Log.LogError("{0}: an import by name", Dll);
+                    return false;
+                }
+        }
+        using (var w = new BinaryWriter(File.Create(Ell)))
+        {
+            w.Write((uint)code.Length);
+            w.Write((uint)(4 * relocs.Count));
+            w.Write(entry - start);
+            w.Write(imports);
+            w.Write(code);
+            foreach (uint r in relocs)
+                w.Write(r);
+        }
+        Log.LogMessage(MessageImportance.High, "{0}: {1:X} bytes of code, {2} relocations", Ell, code.Length, relocs.Count);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="EvoXInGameModule" BeforeTargets="ClCompile" Condition="'$(EvoXInGame)' != 'original'"
+          Inputs="@(EvoXEllNormal);@(EvoXEllHeader);$(MSBuildProjectFullPath)" Outputs="$(EvoXEllDir)ell_normal.bin">
+    <MakeDir Directories="$(EvoXEllDir)normal" />
+    <Exec Command="&quot;$(EvoXLlvmBin)clang++.exe&quot; $(EvoXEllFlags) -o &quot;$(EvoXEllDir)normal\%(EvoXEllNormal.Filename).o&quot; &quot;%(EvoXEllNormal.FullPath)&quot;" />
+    <Exec Command="&quot;$(EvoXLlvmBin)lld.exe&quot; -flavor link /nologo /machine:x86 /dll /entry:EllEntry /base:0x10000 /nodefaultlib /subsystem:native /filealign:0x20 /merge:.rdata=.text /merge:.data=.text /section:.text,RWE /map:&quot;$(EvoXEllDir)normal\ell_normal.map&quot; /out:&quot;$(EvoXEllDir)normal\ell_normal.dll&quot; @(EvoXEllNormal->'&quot;$(EvoXEllDir)normal\%(Filename).o&quot;', ' ') &quot;$(RXDK)\sdk\lib\libkernel.lib&quot;" />
+    <EvoXPeToEll Dll="$(EvoXEllDir)normal\ell_normal.dll" Ell="$(EvoXEllDir)ell_normal.bin" />
+  </Target>
+  <Target Name="EvoXInGameDebugModule" BeforeTargets="ClCompile" Condition="'$(EvoXInGame)' != 'original'"
+          Inputs="@(EvoXEllDebug);@(EvoXEllHeader);$(MSBuildProjectFullPath)" Outputs="$(EvoXEllDir)ell_debug.bin">
+    <MakeDir Directories="$(EvoXEllDir)debug" />
+    <Exec Command="&quot;$(EvoXLlvmBin)clang++.exe&quot; $(EvoXEllFlags) -DELL_DEBUG -o &quot;$(EvoXEllDir)debug\%(EvoXEllDebug.Filename).o&quot; &quot;%(EvoXEllDebug.FullPath)&quot;" />
+    <Exec Command="&quot;$(EvoXLlvmBin)lld.exe&quot; -flavor link /nologo /machine:x86 /dll /entry:EllEntry /base:0x10000 /nodefaultlib /subsystem:native /filealign:0x20 /merge:.rdata=.text /merge:.data=.text /section:.text,RWE /map:&quot;$(EvoXEllDir)debug\ell_debug.map&quot; /out:&quot;$(EvoXEllDir)debug\ell_debug.dll&quot; @(EvoXEllDebug->'&quot;$(EvoXEllDir)debug\%(Filename).o&quot;', ' ') &quot;$(RXDK)\sdk\lib\libxnet.lib&quot; &quot;$(RXDK)\sdk\lib\libkernel.lib&quot;" />
+    <EvoXPeToEll Dll="$(EvoXEllDir)debug\ell_debug.dll" Ell="$(EvoXEllDir)ell_debug.bin" />
+  </Target>
+  <UsingTask TaskName="EvoXRetailXbe" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Xbe ParameterType="System.String" Required="true" />
+      <InitFlags ParameterType="System.String" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // imagebld scrambles the entry point and kernel thunk with the debug
+        // keys; retail kernels need the retail ones. Also sets the XAPI init
+        // flags, which RXDK's imagebld step can't.
+        const uint EpRetail = 0xA8FC57AB, EpDebug = 0x94859D4B;
+        const uint KtRetail = 0x5B6D40B6, KtDebug = 0xEFB1F152;
+        byte[] d = File.ReadAllBytes(Xbe);
+        if (d.Length < 0x180 || d[0] != 'X' || d[1] != 'B' || d[2] != 'E' || d[3] != 'H')
+        {
+            Log.LogError("{0}: not an XBE", Xbe);
+            return false;
+        }
+        ulong baseVa = BitConverter.ToUInt32(d, 0x104), size = BitConverter.ToUInt32(d, 0x10C);
+        uint ep = BitConverter.ToUInt32(d, 0x128), kt = BitConverter.ToUInt32(d, 0x158);
+        ulong va = ep ^ EpRetail;
+        bool retail = va >= baseVa && va < baseVa + size;
+        uint entry = ep ^ (retail ? EpRetail : EpDebug);
+        uint thunk = kt ^ (retail ? KtRetail : KtDebug);
+        bool changed = false;
+        Action<int, uint> set = (offset, value) =>
+        {
+            if (BitConverter.ToUInt32(d, offset) == value)
+                return;
+            Array.Copy(BitConverter.GetBytes(value), 0, d, offset, 4);
+            changed = true;
+        };
+        set(0x128, entry ^ EpRetail);
+        set(0x158, thunk ^ KtRetail);
+        if (!string.IsNullOrEmpty(InitFlags))
+            set(0x124, Convert.ToUInt32(InitFlags, 16));
+        if (changed)
+            File.WriteAllBytes(Xbe, d);
+        Log.LogMessage(MessageImportance.High, "{0}: {1}", Xbe, changed ? "rescrambled for retail kernels" : "already retail");
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <!-- Init flags 0xC as in the original: don't mount the utility drive, don't format it. -->
+  <Target Name="EvoXRetailXbe" AfterTargets="ImageBld" Condition="'@(ImageBld)' != ''">
+    <EvoXRetailXbe Xbe="%(ImageBld.OutputFile)" InitFlags="0xC" />
+  </Target>
+</Project>

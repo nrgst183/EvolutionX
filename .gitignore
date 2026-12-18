@@ -1,0 +1,20 @@
+original/
+build/
+.venv/
+__pycache__/
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+tools/dl/
+
+# Visual Studio (per-user state and caches)
+.vs/
+*.vcxproj.user
+*.suo
+*.VC.db
+*.VC.opendb
+ipch/
+*.aps

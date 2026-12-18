@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/gen_vs_filters.py: rerun it rather than editing. -->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ingame">
+      <UniqueIdentifier>{448CD27D-4D93-5832-A62E-2875674D3A5A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{57148713-D79F-5DE6-AF81-3C8733CE6129}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\app">
+      <UniqueIdentifier>{09D5C19A-88A4-5799-984C-A66F1A32498A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\common">
+      <UniqueIdentifier>{89DD88A7-9CD2-551C-AEE9-13EB5A9860C9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\hw">
+      <UniqueIdentifier>{67B6FD3A-FF16-562F-BBAA-52B9B77C0546}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\input">
+      <UniqueIdentifier>{1D9AC1FF-29AB-55D9-9C99-6F87AA0B6321}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\net">
+      <UniqueIdentifier>{5E47EBB5-51A7-5C4C-A859-9461D3557769}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui">
+      <UniqueIdentifier>{BDAB57F8-E18A-5C3E-AC9D-6E7C33C82930}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\xdk">
+      <UniqueIdentifier>{F15E2AB7-CE26-5FF7-A91F-8A5A24955E02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="xbox">
+      <UniqueIdentifier>{19649312-27BB-5290-8039-A204625F6541}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\app\App.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\Assets.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\Globals.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\InGameModule.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\Launch.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\Main.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\Run.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\app\State.cpp">
+      <Filter>src\app</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\Debug.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\Fields.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\IniFile.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\Md5.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\CdAudio.cpp">
+      <Filter>src\hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\DvdDrive.cpp">
+      <Filter>src\hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\Flash.cpp">
+      <Filter>src\hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\Hardware.cpp">
+      <Filter>src\hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\Hdd.cpp">
+      <Filter>src\hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\hw\MemoryUnits.cpp">
+      <Filter>src\hw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\input\Remote.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\net\DebugServer.cpp">
+      <Filter>src\net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\net\Ftp.cpp">
+      <Filter>src\net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\net\Sntp.cpp">
+      <Filter>src\net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\net\Telnet.cpp">
+      <Filter>src\net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\Draw.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\FlashScreen.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\Info.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\ItemList.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\MainMenu.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\Menus.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\Scripts.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\Settings.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\Skin.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ui\SkinText.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\xdk\Font.cpp">
+      <Filter>src\xdk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\xdk\Gamepad.cpp">
+      <Filter>src\xdk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\xdk\Mesh.cpp">
+      <Filter>src\xdk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\xdk\PackedResource.cpp">
+      <Filter>src\xdk</Filter>
+    </ClCompile>
+    <ClInclude Include="..\src\app\App.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\app\Assets.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\app\Globals.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\app\InGameModule.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\app\Launch.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\app\Main.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\app\State.h">
+      <Filter>src\app</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\Debug.h">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\Fields.h">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\IniFile.h">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\Md5.h">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\Platform.h">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\PlatformWin32.h">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\CdAudio.h">
+      <Filter>src\hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\DvdDrive.h">
+      <Filter>src\hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\Flash.h">
+      <Filter>src\hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\Hardware.h">
+      <Filter>src\hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\Hdd.h">
+      <Filter>src\hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\hw\MemoryUnits.h">
+      <Filter>src\hw</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\input\Remote.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\net\DebugServer.h">
+      <Filter>src\net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\net\Ftp.h">
+      <Filter>src\net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\net\Sntp.h">
+      <Filter>src\net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\net\Socket.h">
+      <Filter>src\net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\net\Telnet.h">
+      <Filter>src\net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\net\XNet.h">
+      <Filter>src\net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\Draw.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\Info.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\ItemList.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\Menus.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\Screens.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\Skin.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ui\SkinText.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\xdk\Font.h">
+      <Filter>src\xdk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\xdk\Gamepad.h">
+      <Filter>src\xdk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\xdk\Mesh.h">
+      <Filter>src\xdk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\xdk\PackedResource.h">
+      <Filter>src\xdk</Filter>
+    </ClInclude>
+    <None Include="..\src\hw\RegisterTables.inc">
+      <Filter>src\hw</Filter>
+    </None>
+    <ClCompile Include="..\xbox\RxdkCompat.cpp">
+      <Filter>xbox</Filter>
+    </ClCompile>
+    <None Include="..\ingame\DebugRuntime.cpp">
+      <Filter>ingame</Filter>
+    </None>
+    <None Include="..\ingame\Debugger.cpp">
+      <Filter>ingame</Filter>
+    </None>
+    <None Include="..\ingame\InGame.cpp">
+      <Filter>ingame</Filter>
+    </None>
+    <None Include="..\ingame\Runtime.cpp">
+      <Filter>ingame</Filter>
+    </None>
+    <None Include="..\ingame\XNetShim.cpp">
+      <Filter>ingame</Filter>
+    </None>
+    <None Include="..\ingame\InGame.h">
+      <Filter>ingame</Filter>
+    </None>
+  </ItemGroup>
+</Project>

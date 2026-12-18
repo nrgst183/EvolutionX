@@ -1,0 +1,15 @@
+# The network cable plugged in after a boot with the network skipped
+# ([Network] SkipIfNoLink = Yes and no link at the start): XNet never
+# started, but the clock sync (SNTP) and the info texts look at the link
+# every frame, and with a link they call into XNet. For ui_difftest.py
+# --no-link, with an ini that has SkipIfNoLink = Yes and AutoLaunchGames = No.
+catch
+wait 3
+shot 01_no_link
+cable
+wait 15
+shot 02_link
+where
+press DOWN
+wait 1
+shot 03_still_running

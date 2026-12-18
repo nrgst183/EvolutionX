@@ -1,0 +1,67 @@
+# For an evox.ini with EvoX's sample [Menu]: Root = Launch DVD, Trainers,
+# MS Dashboard, Reboot, Power Off, System Utils (Settings, Flash BIOS,
+# Backup, Skins), Launch Menu (Games, Apps). Use with
+# tools/ui_difftest.py tools/ui/sample_menu.txt --ini <that evox.ini>
+# (with AutoLaunchGames = No).
+wait 3
+shot s01_root
+press DOWN
+wait 0.8
+press A
+wait 2
+shot s02_trainers
+press B
+wait 2
+shot s03_root_again
+press DOWN
+wait 0.6
+press DOWN
+wait 0.6
+press DOWN
+wait 0.6
+press DOWN
+wait 1
+shot s04_system_utils_selected
+press A
+wait 2
+shot s05_system_utils
+press DOWN
+wait 0.8
+press A
+wait 2.5
+shot s06_flash_bios
+press B
+wait 2.5
+shot s07_after_flash_bios
+press DOWN
+wait 0.6
+press DOWN
+wait 1
+press A
+wait 2.5
+shot s08_skins
+press B
+wait 2
+press B
+wait 2
+shot s09_back_in_root
+press DOWN
+wait 1
+press A
+wait 2
+shot s10_launch_menu
+press A
+wait 2.5
+shot s11_games
+press B
+wait 2
+press DOWN
+wait 1
+press A
+wait 2.5
+shot s12_apps
+press B
+wait 2
+press B
+wait 2
+shot s13_root_end
