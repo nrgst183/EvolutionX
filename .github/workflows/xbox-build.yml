@@ -37,7 +37,7 @@ jobs:
         run: |
           mkdir -p "$RXDK/llvm"
           curl -sSfL -o llvm.zip https://github.com/Team-Resurgent/llvm-project/releases/download/latest/xbox-windows-x64.zip
-          unzip -q llvm.zip -d "$RXDK/llvm"
+          7z x -y -bso0 -bsp0 llvm.zip -o"$RXDK/llvm"   # (Git Bash on the runner has no unzip)
           rm llvm.zip
           test -x "$RXDK/llvm/xbox-windows-x64/bin/clang.exe"
       - name: RXDK-Tools (MSBuild integration, imagebld)
